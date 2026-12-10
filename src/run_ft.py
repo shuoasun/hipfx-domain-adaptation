@@ -82,7 +82,7 @@ for (job, rep, seed, vi) in mine:
     v, lr, ep = finetune(feat, clf, S, seed + 1000*rep + 7*vi)
     p1 = M.predict_probs(feat, clf, S["Xte"], "cpu")
     row = dict(rep=rep, seed=seed, Variant=vname, trial=tr["trial"], auc_noft=auc0, auc_noft_saved=tr["test_auc"], ft_lr=lr, ft_epochs=ep, ft_tval_auc=v,
-               AUC=float(roc_auc_score(S["yte"], p1)), tgt_y_true_json=json.dumps(S["yte"].tolist()), tgt_scores_json=json.dumps([round(float(x), 6) for x in p1]),
+               AUC=float(roc_auc_score(S["yte"], p1)), tgt_y_true_json=json.dumps(S["yte"].tolist()), tgt_scores_json=json.dumps([float(x) for x in p1]),
                best_hp_json=json.dumps(tr["hp"]), cases_ft=int(S["yf"].sum()))
     tmp = upath(job, rep, seed, vi) + f".tmp{a.worker}"; json.dump(row, open(tmp, "w")); os.replace(tmp, upath(job, rep, seed, vi))
     print(f"w{a.worker} {job} rep{rep} seed{seed} {vname} noFT={auc0:.3f}(saved {tr['test_auc']:.3f}) FT={row['AUC']:.3f} lr={lr} ep={ep} {time.time()-t1:.0f}s", flush=True)

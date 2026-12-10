@@ -74,7 +74,7 @@ for (job, rep, seed, vi) in mine:
         pv = M.predict_probs(feat, clf, Xt_v, device="cpu"); pt = M.predict_probs(feat, clf, Xt_te, device="cpu")
         tr_rows.append(dict(trial=tr, proxy=float(diag["proxy"]), src_val_auc=float(diag["src_val_auc"]),
                             tval_auc=float(roc_auc_score(yt_v, pv)), test_auc=float(roc_auc_score(yt_te, pt)),
-                            hp=hp, test_scores=[round(float(x), 6) for x in pt]))
+                            hp=hp, test_scores=[float(x) for x in pt]))
     row = dict(rep=rep, seed=seed, Variant=vname, n_tval=int(len(yt_v)), cases_tval=int(yt_v.sum()), cases_te=int(yt_te.sum()),
                tgt_y_true_json=json.dumps(yt_te.tolist()), trials=tr_rows)
     tmp = upath(job, rep, seed, vi) + f".tmp{a.worker}"; json.dump(row, open(tmp, "w")); os.replace(tmp, upath(job, rep, seed, vi))
